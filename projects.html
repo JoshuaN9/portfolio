@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101113">
+    <meta name="description" content="Selected cybersecurity projects in detection engineering, cloud security, and incident response.">
+    <title>Projects - Nweke Joshua</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="./index.html" aria-label="Nweke Joshua home"><span class="wordmark-mark"><img src="./icon.jpg" alt=""></span><span>Nweke Joshua</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu" title="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a class="nav-link" href="./index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+        <a class="nav-link active" href="./projects.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V4h8v3M3 12h18"/></svg><span>Projects</span></a>
+        <div class="nav-dropdown">
+          <button class="nav-link nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="expertise-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><span>Additional Expertise</span><span class="nav-chevron" aria-hidden="true">⌄</span></button>
+          <div class="nav-dropdown-menu" id="expertise-menu" hidden>
+            <a href="./contact.html#geoscientist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v5H4zM14 15h6v5h-6z"/></svg><span>Remote Sensing &amp; GIS</span></a>
+            <a href="./contact.html#it-support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM8 21h8M12 17v4"/></svg><span>IT Support</span></a>
+            <a href="./contact.html#electrician"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-8 11h6l-1 9 9-12h-6z"/></svg><span>Electrician</span></a>
+          </div>
+        </div>
+        <a class="button button-quiet nav-resume" href="./resume.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l3 3v18H6zM15 2v5h5M9 12h7M9 16h7"/></svg><span>Résumé</span></a>
+      </nav>
+      <div class="nav-controls">
+        <button class="sound-toggle" type="button" data-sound-toggle aria-label="Enable background sound" title="Enable background sound" aria-pressed="false"></button>
+      </div>
+    </header>
+
+    <main class="page-shell inner-page">
+      <div class="section-kicker"><span>02</span> / SELECTED WORK</div>
+      <section class="page-heading">
+        <p class="eyebrow"><span class="status-dot"></span> SELECTED SECURITY WORK</p>
+        <h1>Practical security<br><span class="accent">projects.</span></h1>
+        <p class="hero-lede">A selection of cybersecurity projects and technical documentation demonstrating applied work in detection, application security, and incident response.</p>
+      </section>
+
+      <section class="projects-list" aria-label="Cybersecurity projects">
+        <p class="loading-message" data-projects-status>Loading projects…</p>
+        <div class="project-grid" data-projects></div>
+      </section>
+
+      <section class="callout">
+        <div><p class="eyebrow">OPPORTUNITIES &amp; COLLABORATION</p><h2>Discuss your<br>security objectives.</h2></div>
+        <a class="button button-primary" href="./contact.html">Contact me <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer page-shell">
+      <span>© <span data-year></span> Nweke Joshua</span>
+      <span>Thoughtful security. Practical impact.</span>
+      <a href="#top" class="back-top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+[
+  {
+    "number": "01",
+    "name": "SOC Log Analyzer",
+    "category": "BLUE TEAM / THREAT DETECTION",
+    "description": "A Python tool that parses authentication logs, identifies failed and successful sign-ins, detects anomalous IP addresses and targeted usernames, and generates structured CSV security reports.",
+    "tags": ["Python", "Log analysis", "Brute-force detection"],
+    "outcome": "Detects potential brute-force activity after five failed attempts within 60 seconds and assigns a severity level from low to critical.",
+    "repoUrl": "https://github.com/JoshuaN9/soc-log-analyzer"
+  },
+  {
+    "number": "02",
+    "name": "Web Application Security Assessment",
+    "category": "APPLICATION SECURITY / WEB SECURITY",
+    "description": "A controlled OWASP ZAP and WebGoat assessment covering SQL injection, reflected XSS, DOM-based XSS, and CSRF concepts, with testing evidence and remediation guidance.",
+    "tags": ["OWASP ZAP", "SQL injection", "XSS", "CSRF"],
+    "outcome": "Documented verified lab findings, defensive recommendations, and concepts reviewed but not confirmed as findings.",
+    "repoUrl": "https://github.com/JoshuaN9/web-application-security-assessment"
+  },
+  {
+    "number": "03",
+    "name": "CodeAlpha Internship Projects",
+    "category": "NETWORK SECURITY / SECURE CODING",
+    "description": "Applied internship projects covering packet capture and protocol analysis, phishing-awareness training, and secure-code review.",
+    "tags": ["Python", "Scapy", "SQLite", "Phishing awareness"],
+    "outcome": "Developed a network traffic analyzer with CSV reporting, phishing-awareness materials with a knowledge assessment, and secure authentication and SQL-query examples.",
+    "repoUrl": "https://github.com/JoshuaN9/CodeAlpha-Tasks"
+  }
+]

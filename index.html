@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101113">
+    <meta name="description" content="The cybersecurity portfolio of Nweke Joshua: defensive security, detection engineering, and thoughtful incident response.">
+    <title>Nweke Joshua - Cybersecurity Portfolio</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body class="home-page">
+    <header class="site-header">
+      <a class="wordmark" href="./index.html" aria-label="Nweke Joshua home"><span class="wordmark-mark"><img src="./icon.jpg" alt=""></span><span>Nweke Joshua</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu" title="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="./index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+        <a class="nav-link" href="./projects.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V4h8v3M3 12h18"/></svg><span>Projects</span></a>
+        <div class="nav-dropdown">
+          <button class="nav-link nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="expertise-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><span>Additional Expertise</span><span class="nav-chevron" aria-hidden="true">⌄</span></button>
+          <div class="nav-dropdown-menu" id="expertise-menu" hidden>
+            <a href="./contact.html#geoscientist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v5H4zM14 15h6v5h-6z"/></svg><span>Remote Sensing &amp; GIS</span></a>
+            <a href="./contact.html#it-support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM8 21h8M12 17v4"/></svg><span>IT Support</span></a>
+            <a href="./contact.html#electrician"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-8 11h6l-1 9 9-12h-6z"/></svg><span>Electrician</span></a>
+          </div>
+        </div>
+        <a class="button button-quiet nav-resume" href="./resume.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l3 3v18H6zM15 2v5h5M9 12h7M9 16h7"/></svg><span>Résumé</span></a>
+      </nav>
+      <div class="nav-controls">
+        <button class="sound-toggle" type="button" data-sound-toggle aria-label="Enable background sound" title="Enable background sound" aria-pressed="false"></button>
+      </div>
+    </header>
+
+    <main class="home-main page-shell">
+      <section class="home-intro">
+        <p class="eyebrow">CYBERSECURITY <span aria-hidden="true">/</span> DEFENSIVE SECURITY</p>
+        <h1>Joshua <span class="accent">Nweke</span></h1>
+        <p class="home-lede">I apply security analysis, secure development, and defensive practices to help protect digital systems.</p>
+        <div class="button-row">
+          <a class="button button-primary" href="./projects.html">View selected work <span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" href="./contact.html">Contact me <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="home-social-row">
+          <div class="hero-socials" aria-label="Social profiles">
+          <a class="social-link social-link--linkedin" href="https://www.linkedin.com/in/joshuanweke" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h4v2c1-1.5 2.5-2.3 4.2-2.3C21 8.7 22 11 22 14.5V21h-4v-6c0-2.2-.5-3.5-2.4-3.5-2.6 0-1.6 2.8-1.6 9.5h-4z"/></svg></a>
+          <a class="social-link social-link--github" href="https://github.com/JoshuaN9" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.82c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
+          <a class="social-link social-link--instagram" href="https://www.instagram.com/joshuanwek" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="instagram-gradient-home" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#feda75"/><stop offset="45%" stop-color="#fa7e1e"/><stop offset="75%" stop-color="#d62976"/><stop offset="100%" stop-color="#4f5bd5"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a class="social-link social-link--x" href="https://x.com/Clique247" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h5l4.4 6L18 3h2l-5.8 7.4L21 21h-5l-4.8-6.6L6 21H4l6.2-7.9z"/></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <div class="home-portrait">
+        <img src="./icon.jpg" alt="Portrait of Nweke Joshua">
+      </div>
+
+      <section class="home-focus" aria-label="Areas of focus">
+        <span>FOCUS</span>
+        <p>Threat detection <i></i> Security operations <i></i> Application security <i></i> Incident response</p>
+      </section>
+    </main>
+
+    <footer class="site-footer page-shell">
+      <span>© <span data-year></span> Nweke Joshua</span>
+      <span>Thoughtful security. Practical impact.</span>
+      <a href="#top" class="back-top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
