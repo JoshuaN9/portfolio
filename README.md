@@ -1,6 +1,6 @@
 # Hi, I'm Joshua Nweke 👋
 
-### IT Support Professional | Cybersecurity Enthusiast | Network Security | Web Application Security | Remote Sensing & GIS
+### IT Support Professional | Cybersecurity | Network Security | Web Application Security | Remote Sensing & GIS
 
 I'm a technology enthusiast with a growing professional background in IT support, cybersecurity, network security, and geospatial technology.
 
