@@ -25,5 +25,14 @@
     "tags": ["Python", "Scapy", "SQLite", "Phishing awareness"],
     "outcome": "Developed a network traffic analyzer with CSV reporting, phishing-awareness materials with a knowledge assessment, and secure authentication and SQL-query examples.",
     "repoUrl": "https://github.com/JoshuaN9/CodeAlpha-Tasks"
+  },
+  {
+    "number": "04",
+    "name": "Network Security Analysis & Defensive Hardening",
+    "category": "NETWORK DEFENSE / TRAFFIC ANALYSIS",
+    "description": "A hands-on learning project covering Windows Defender Firewall profiles, wireless network hardening, and packet-level traffic analysis in an authorized environment.",
+    "tags": ["Wireshark", "Windows Defender Firewall", "WPA2", "TCP / DNS / HTTP / TLS"],
+    "outcome": "Reviewed firewall and wireless security settings, analyzed captured network protocols, and documented observations with defensive recommendations.",
+    "repoUrl": "https://github.com/JoshuaN9/network-security-analysis"
   }
 ]
