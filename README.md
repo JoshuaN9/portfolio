@@ -12,9 +12,11 @@ I enjoy troubleshooting technical problems, understanding how systems operate, i
 
 **My motto: Calm. Capable. Constantly improving.**
 
-🌐 **Portfolio:** [joshua-n.site](https://joshua-n.site)  
-💼 **LinkedIn:** [Connect with me](https://www.linkedin.com/in/joshuanweke/)  
+💼 **LinkedIn:** [Connect with me](https://www.linkedin.com/in/joshuanweke/)
+
 🐙 **GitHub:** [JoshuaN9](https://github.com/JoshuaN9)
+
+🌐 **Portfolio:** [joshua-n.site](https://joshua-n.site)
 
 ---
 
@@ -232,11 +234,11 @@ I'm particularly interested in opportunities involving:
 - Technical Operations
 - Geospatial Technology and GIS
 
-🌐 **Portfolio:** [https://joshua-n.site](https://joshua-n.site)
-
 💼 **LinkedIn:** [https://www.linkedin.com/in/joshuanweke/](https://www.linkedin.com/in/joshuanweke/)
 
 🐙 **GitHub:** [https://github.com/JoshuaN9](https://github.com/JoshuaN9)
+
+🌐 **Portfolio:** [https://joshua-n.site](https://joshua-n.site)
 
 ---
 
