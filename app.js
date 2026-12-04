@@ -10,17 +10,9 @@ const typewriterText = document.querySelector("[data-typewriter]");
 let soundEnabled = localStorage.getItem("portfolio-sound") === "enabled";
 let soundContext;
 let ambientVolume;
-let ambientFilter;
 let ambientStarted = false;
-let padVoices = [];
-let ambientTimers = [];
-let chordIndex = 0;
 
-if (
-  typewriterText
-  && window.matchMedia("(min-width: 761px)").matches
-  && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-) {
+if (typewriterText) {
   const fullText = typewriterText.textContent;
   let characterIndex = 0;
   typewriterText.textContent = "";
@@ -35,75 +27,45 @@ if (
   }, 18);
 }
 
-const chordProgression = [
-  [130.81, 164.81, 196, 246.94],
-  [110, 130.81, 164.81, 196],
-  [87.31, 110, 130.81, 164.81],
-  [98, 123.47, 146.83, 196],
-];
-function setAmbientChord() {
-  if (!soundEnabled || !soundContext || soundContext.state !== "running") return;
-  chordIndex = (chordIndex + 1) % chordProgression.length;
-  const now = soundContext.currentTime;
-  chordProgression[chordIndex].forEach((frequency, index) => {
-    padVoices[index].frequency.setTargetAtTime(frequency, now, 8);
-  });
-}
-
-function startAmbientTimers() {
-  if (ambientTimers.length) return;
-  ambientTimers.push(window.setInterval(setAmbientChord, 25000));
-}
-
-function stopAmbientTimers() {
-  ambientTimers.forEach((timer) => window.clearInterval(timer));
-  ambientTimers = [];
-}
-
-function playMenuClick() {
-  if (!soundEnabled || !soundContext || !ambientVolume || soundContext.state === "closed") return;
-
-  const playClick = () => {
-    if (!soundEnabled || soundContext.state !== "running") return;
-    const oscillator = soundContext.createOscillator();
-    const envelope = soundContext.createGain();
-    const start = soundContext.currentTime;
-    oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(460, start);
-    oscillator.frequency.exponentialRampToValueAtTime(390, start + 0.08);
-    envelope.gain.setValueAtTime(0.0001, start);
-    envelope.gain.exponentialRampToValueAtTime(0.02, start + 0.015);
-    envelope.gain.exponentialRampToValueAtTime(0.0001, start + 0.12);
-    oscillator.connect(envelope);
-    envelope.connect(ambientVolume);
-    oscillator.start(start);
-    oscillator.stop(start + 0.13);
-  };
-
-  if (soundContext.state === "suspended") {
-    soundContext.resume().then(playClick).catch((error) => {
-      if (error.name !== "NotAllowedError") console.error("Could not play the menu click sound.", error);
-    });
-  } else {
-    playClick();
-  }
-}
-
 function activateBackgroundSound() {
   if (!soundEnabled || !soundContext || soundContext.state !== "running" || document.hidden) return;
-  ambientVolume.gain.setTargetAtTime(0.1, soundContext.currentTime, 3.6);
-  startAmbientTimers();
+  ambientVolume.gain.setTargetAtTime(0.32, soundContext.currentTime, 4);
 }
 
 function pauseBackgroundSound() {
-  stopAmbientTimers();
   if (!soundContext || soundContext.state === "closed") return;
   if (ambientVolume && soundContext.state === "running") {
-    ambientVolume.gain.setTargetAtTime(0, soundContext.currentTime, 0.08);
+    ambientVolume.gain.setTargetAtTime(0, soundContext.currentTime, 0.2);
   }
   soundContext.suspend().catch((error) => {
     if (error.name !== "InvalidStateError") console.error("Could not pause the background sound.", error);
   });
+}
+
+function createPinkNoiseBuffer(context) {
+  const buffer = context.createBuffer(1, context.sampleRate * 4, context.sampleRate);
+  const samples = buffer.getChannelData(0);
+  let b0 = 0;
+  let b1 = 0;
+  let b2 = 0;
+  let b3 = 0;
+  let b4 = 0;
+  let b5 = 0;
+  let b6 = 0;
+
+  for (let index = 0; index < samples.length; index += 1) {
+    const white = Math.random() * 2 - 1;
+    b0 = 0.99886 * b0 + white * 0.0555179;
+    b1 = 0.99332 * b1 + white * 0.0750759;
+    b2 = 0.969 * b2 + white * 0.153852;
+    b3 = 0.8665 * b3 + white * 0.3104856;
+    b4 = 0.55 * b4 + white * 0.5329522;
+    b5 = -0.7616 * b5 - white * 0.016898;
+    samples[index] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11;
+    b6 = white * 0.115926;
+  }
+
+  return buffer;
 }
 
 function startBackgroundSound() {
@@ -114,24 +76,33 @@ function startBackgroundSound() {
   if (!ambientStarted) {
     ambientVolume = soundContext.createGain();
     ambientVolume.gain.value = 0;
-    ambientFilter = soundContext.createBiquadFilter();
-    ambientFilter.type = "lowpass";
-    ambientFilter.frequency.value = 520;
-    ambientFilter.Q.value = 0.35;
-    ambientVolume.connect(ambientFilter);
-    ambientFilter.connect(soundContext.destination);
-    chordProgression[0].forEach((frequency, index) => {
-      const oscillator = soundContext.createOscillator();
-      const voiceVolume = soundContext.createGain();
-      oscillator.type = "sine";
-      oscillator.frequency.value = frequency;
-      oscillator.detune.value = index % 2 === 0 ? -3 : 3;
-      voiceVolume.gain.value = 0.018;
-      oscillator.connect(voiceVolume);
-      voiceVolume.connect(ambientVolume);
-      oscillator.start();
-      padVoices.push(oscillator);
-    });
+    const highPass = soundContext.createBiquadFilter();
+    highPass.type = "highpass";
+    highPass.frequency.value = 110;
+    highPass.Q.value = 0.5;
+    const lowPass = soundContext.createBiquadFilter();
+    lowPass.type = "lowpass";
+    lowPass.frequency.value = 720;
+    lowPass.Q.value = 0.45;
+    const noiseVolume = soundContext.createGain();
+    noiseVolume.gain.value = 0.3;
+    const noise = soundContext.createBufferSource();
+    noise.buffer = createPinkNoiseBuffer(soundContext);
+    noise.loop = true;
+    noise.connect(highPass);
+    highPass.connect(lowPass);
+    lowPass.connect(noiseVolume);
+    noiseVolume.connect(ambientVolume);
+    noise.start();
+
+    const swell = soundContext.createOscillator();
+    const swellDepth = soundContext.createGain();
+    swell.type = "sine";
+    swell.frequency.value = 0.07;
+    swellDepth.gain.value = 0.1;
+    swell.connect(swellDepth);
+    swellDepth.connect(noiseVolume.gain);
+    swell.start();
     ambientStarted = true;
   }
 
@@ -168,7 +139,6 @@ if (soundToggles.length) {
           startBackgroundSound();
         } else if (ambientVolume && soundContext) {
           ambientVolume.gain.setTargetAtTime(0, soundContext.currentTime, 0.2);
-          stopAmbientTimers();
         }
       });
     } else {
@@ -251,7 +221,6 @@ if (printButton) {
 
 if (menuButton && navigation) {
   menuButton.addEventListener("click", () => {
-    playMenuClick();
     const expanded = menuButton.getAttribute("aria-expanded") === "true";
     menuButton.setAttribute("aria-expanded", String(!expanded));
     navigation.classList.toggle("is-open", !expanded);
@@ -259,15 +228,6 @@ if (menuButton && navigation) {
       dropdownToggle.setAttribute("aria-expanded", "false");
       dropdownMenu.hidden = true;
     }
-  });
-}
-
-if (navigation) {
-  navigation.addEventListener("click", (event) => {
-    const menuItem = event.target instanceof Element
-      ? event.target.closest(".nav-link, .nav-resume, .nav-dropdown-menu a")
-      : null;
-    if (menuItem) playMenuClick();
   });
 }
 

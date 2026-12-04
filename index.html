@@ -37,12 +37,11 @@
 
     <main class="page-shell">
       <div class="home-main">
-      <div class="home-portrait">
-        <img src="./icon.jpg" alt="Portrait of Nweke Joshua">
-      </div>
-
       <section class="home-intro">
         <p class="eyebrow">CYBERSECURITY <span aria-hidden="true">/</span> DEFENSIVE SECURITY</p>
+        <div class="home-portrait">
+          <img src="./icon.jpg" alt="Portrait of Nweke Joshua">
+        </div>
         <h1>I'm <span class="accent">Joshua Nweke</span></h1>
         <p class="home-lede" id="home-lede"><span class="sr-only">I'm a cybersecurity professional focused on security monitoring, vulnerability analysis, and secure software development. I enjoy solving technical problems and helping make technology safer for the people who rely on it.</span><span class="typewriter-text" data-typewriter aria-hidden="true">I'm a cybersecurity professional focused on security monitoring, vulnerability analysis, and secure software development. I enjoy solving technical problems and helping make technology safer for the people who rely on it.</span></p>
         <p class="home-motto">Calm. Capable. Constantly improving.</p>
@@ -67,9 +66,45 @@
 
       <section class="home-approach" aria-labelledby="security-approach-title">
         <p class="eyebrow">SECURITY APPROACH</p>
-        <div>
+        <div class="approach-content">
           <h2 id="security-approach-title">Practical, people-first security.</h2>
-          <p>My approach begins with understanding the people, systems, and context involved. I assess risks carefully, prioritize practical safeguards, and communicate clear recommendations that balance security with usability.</p>
+          <ol class="approach-flow">
+            <li class="approach-step">
+              <span class="approach-node">01</span>
+              <div class="approach-card">
+                <svg class="approach-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4M8 10.5h5M10.5 8v5"/></svg>
+                <h3>Understand context</h3>
+                <p>Learn the people, systems, goals, and constraints involved.</p>
+              </div>
+              <span class="approach-arrow" aria-hidden="true">↓</span>
+            </li>
+            <li class="approach-step">
+              <span class="approach-node">02</span>
+              <div class="approach-card">
+                <svg class="approach-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.5-2.8 7.8-7 10-4.2-2.2-7-5.5-7-10V6z"/><path d="M12 8v4M12 15h.01"/></svg>
+                <h3>Assess risk</h3>
+                <p>Identify likely threats, weaknesses, and potential impact.</p>
+              </div>
+              <span class="approach-arrow" aria-hidden="true">↓</span>
+            </li>
+            <li class="approach-step">
+              <span class="approach-node">03</span>
+              <div class="approach-card">
+                <svg class="approach-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.5-2.8 7.8-7 10-4.2-2.2-7-5.5-7-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+                <h3>Prioritize safeguards</h3>
+                <p>Choose practical protections proportional to the risk.</p>
+              </div>
+              <span class="approach-arrow" aria-hidden="true">↓</span>
+            </li>
+            <li class="approach-step">
+              <span class="approach-node">04</span>
+              <div class="approach-card">
+                <svg class="approach-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17 9 12l3 3 7-8"/><path d="M14 7h5v5"/></svg>
+                <h3>Communicate &amp; improve</h3>
+                <p>Explain clear actions, measure outcomes, and refine over time.</p>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
     </main>
