@@ -7,10 +7,24 @@ const dropdownMenu = document.querySelector(".nav-dropdown-menu");
 const printButton = document.querySelector("[data-print]");
 const soundToggles = document.querySelectorAll("[data-sound-toggle]");
 const typewriterText = document.querySelector("[data-typewriter]");
+const clock = document.querySelector("[data-clock]");
 let soundEnabled = localStorage.getItem("portfolio-sound") === "enabled";
 let soundContext;
 let ambientVolume;
 let ambientStarted = false;
+
+if (clock) {
+  const updateClock = () => {
+    const now = new Date();
+    const hours = now.getHours() % 12 || 12;
+    const minutes = String(now.getMinutes()).padStart(2, "0");
+    const seconds = String(now.getSeconds()).padStart(2, "0");
+    clock.textContent = `${hours}:${minutes}:${seconds}`;
+  };
+
+  updateClock();
+  window.setInterval(updateClock, 1000);
+}
 
 if (typewriterText) {
   const fullText = typewriterText.textContent;

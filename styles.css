@@ -121,11 +121,12 @@ h1, h2, p { margin-top: 0; }
 .back-top { color: var(--muted); }
 
 .home-main { min-height: calc(100vh - 176px); display: grid; grid-template-columns: 1fr; align-items: center; }
-.home-intro { width: min(980px, 100%); margin-inline: auto; padding-block: 72px 64px; display: grid; grid-template-columns: minmax(190px, .55fr) minmax(0, 1fr); grid-template-areas: "portrait eyebrow" "portrait title" "portrait lede" "portrait motto" "portrait buttons"; align-content: center; column-gap: 5%; }
+.home-intro { width: min(980px, 100%); margin-inline: auto; padding-block: 72px 64px; display: grid; grid-template-columns: minmax(190px, .55fr) minmax(0, 1fr); grid-template-areas: "portrait eyebrow" "portrait title" "portrait lede" "portrait motto" "portrait clock" "portrait buttons"; align-content: center; column-gap: 5%; }
 .home-intro > .eyebrow { grid-area: eyebrow; }
 .home-intro > h1 { grid-area: title; }
 .home-intro > .home-lede { grid-area: lede; }
 .home-intro > .home-motto { grid-area: motto; }
+.home-intro > .home-clock { grid-area: clock; }
 .home-intro > .button-row { grid-area: buttons; }
 .home-intro > .eyebrow, .home-intro > h1, .home-intro > .home-lede { animation: rise-in .55s both ease-out; }
 .home-intro > h1 { animation-delay: .08s; }
@@ -137,6 +138,8 @@ h1, h2, p { margin-top: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .typewriter-text.is-typing::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -.1em; background: var(--accent); animation: typing-caret .9s steps(2) infinite; }
 .home-motto { margin: 14px 0 0; color: var(--soft); font: 500 10px/1.6 var(--mono); letter-spacing: .06em; }
+.home-clock { display: flex; align-items: baseline; gap: 10px; margin: 8px 0 0; color: var(--soft); font: 500 9px/1.6 var(--mono); letter-spacing: .08em; }
+.home-clock time { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; letter-spacing: .06em; }
 .home-intro > .button-row { flex-wrap: wrap; margin-top: 32px; animation: rise-in .55s both ease-out; animation-delay: .24s; }
 .home-intro > .button-row .button { min-height: 42px; gap: 8px; border-radius: 999px; padding-inline: 18px; font-size: 12px; font-weight: 500; }
 .home-intro > .button-row .button-quiet { border-color: var(--soft); }
@@ -273,7 +276,7 @@ h1, h2, p { margin-top: 0; }
   .hero h1 { font-size: clamp(53px, 13vw, 74px); }
   .hero-visual { height: 330px; }
   .home-main { grid-template-columns: 1fr; gap: 0; }
-  .home-intro { grid-template-columns: 1fr; grid-template-areas: "eyebrow" "portrait" "title" "lede" "motto" "buttons"; row-gap: 0; padding-block: 0 40px; }
+  .home-intro { grid-template-columns: 1fr; grid-template-areas: "eyebrow" "portrait" "title" "lede" "motto" "clock" "buttons"; row-gap: 0; padding-block: 0 40px; }
   .home-intro .eyebrow { margin-bottom: 18px; }
   .home-portrait { width: 190px; margin-bottom: 26px; }
   .home-portrait::before { animation: portrait-frame-rotate 8s linear infinite !important; }
