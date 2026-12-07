@@ -1,9 +1,7 @@
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".primary-nav");
 const navControls = document.querySelector(".nav-controls");
-const navDropdown = document.querySelector(".nav-dropdown");
-const dropdownToggle = document.querySelector(".nav-dropdown-toggle");
-const dropdownMenu = document.querySelector(".nav-dropdown-menu");
+const navDropdowns = document.querySelectorAll(".nav-dropdown");
 const printButton = document.querySelector("[data-print]");
 const soundToggles = document.querySelectorAll("[data-sound-toggle]");
 const typewriterText = document.querySelector("[data-typewriter]");
@@ -238,23 +236,71 @@ if (menuButton && navigation) {
     const expanded = menuButton.getAttribute("aria-expanded") === "true";
     menuButton.setAttribute("aria-expanded", String(!expanded));
     navigation.classList.toggle("is-open", !expanded);
-    if (expanded && dropdownToggle && dropdownMenu) {
-      dropdownToggle.setAttribute("aria-expanded", "false");
-      dropdownMenu.hidden = true;
+    if (expanded) {
+      navDropdowns.forEach((dropdown) => {
+        const dropdownToggle = dropdown.querySelector(".nav-dropdown-toggle");
+        const dropdownMenu = dropdown.querySelector(".nav-dropdown-menu");
+        dropdownToggle.setAttribute("aria-expanded", "false");
+        dropdownMenu.hidden = true;
+      });
     }
   });
 }
 
-if (navDropdown && dropdownToggle && dropdownMenu) {
+navDropdowns.forEach((dropdown) => {
+  const dropdownToggle = dropdown.querySelector(".nav-dropdown-toggle");
+  const dropdownMenu = dropdown.querySelector(".nav-dropdown-menu");
+  const canHover = () => window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 761px)").matches;
+  let pointerTriggeredFocus = false;
+  let suppressFocusOpen = false;
+
+  const openDropdown = () => {
+    dropdownToggle.setAttribute("aria-expanded", "true");
+    dropdownMenu.hidden = false;
+  };
+
   const closeDropdown = () => {
     dropdownToggle.setAttribute("aria-expanded", "false");
     dropdownMenu.hidden = true;
   };
 
-  dropdownToggle.addEventListener("click", () => {
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    dropdown.addEventListener("mouseenter", () => {
+      if (canHover()) openDropdown();
+    });
+    dropdown.addEventListener("mouseleave", () => {
+      if (canHover() && !dropdown.contains(document.activeElement)) closeDropdown();
+    });
+  }
+
+  dropdown.addEventListener("pointerdown", (event) => {
+    if (dropdownToggle.contains(event.target)) pointerTriggeredFocus = true;
+  });
+
+  dropdown.addEventListener("focusin", () => {
+    if (suppressFocusOpen) {
+      suppressFocusOpen = false;
+      return;
+    }
+
+    if (!pointerTriggeredFocus) openDropdown();
+    pointerTriggeredFocus = false;
+  });
+
+  dropdown.addEventListener("focusout", (event) => {
+    if (!dropdown.contains(event.relatedTarget)) closeDropdown();
+  });
+
+  dropdownToggle.addEventListener("click", (event) => {
+    if (canHover() || event.detail === 0) {
+      openDropdown();
+      return;
+    }
+
     const expanded = dropdownToggle.getAttribute("aria-expanded") === "true";
     dropdownToggle.setAttribute("aria-expanded", String(!expanded));
     dropdownMenu.hidden = expanded;
+    pointerTriggeredFocus = false;
   });
 
   dropdownMenu.querySelectorAll("a").forEach((link) => {
@@ -262,16 +308,21 @@ if (navDropdown && dropdownToggle && dropdownMenu) {
   });
 
   document.addEventListener("click", (event) => {
-    if (!navDropdown.contains(event.target)) closeDropdown();
+    if (!dropdown.contains(event.target)) closeDropdown();
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && dropdownToggle.getAttribute("aria-expanded") === "true") {
+      const toggleHasFocus = document.activeElement === dropdownToggle;
       closeDropdown();
-      dropdownToggle.focus();
+      if (!toggleHasFocus) {
+        suppressFocusOpen = true;
+        dropdownToggle.focus();
+        suppressFocusOpen = false;
+      }
     }
   });
-}
+});
 
 document.querySelectorAll("[data-year]").forEach((element) => {
   element.textContent = String(new Date().getFullYear());

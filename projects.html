@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101113">
-    <meta name="description" content="Selected cybersecurity projects in detection engineering, cloud security, and incident response.">
+    <meta name="description" content="Cybersecurity projects and IT support work samples by Joshua Nweke.">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
     <title>Projects - Nweke Joshua</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
@@ -21,14 +21,20 @@
         <a class="nav-link" href="./index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
         <a class="nav-link active" href="./projects.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V4h8v3M3 12h18"/></svg><span>Projects</span></a>
         <div class="nav-dropdown">
+          <button class="nav-link nav-dropdown-toggle nav-resume" type="button" aria-expanded="false" aria-controls="resume-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l3 3v18H6zM15 2v5h5M9 12h7M9 16h7"/></svg><span>Résumé</span><span class="nav-chevron" aria-hidden="true">⌄</span></button>
+          <div class="nav-dropdown-menu" id="resume-menu" hidden>
+            <a href="./resume.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l3 3v18H6zM15 2v5h5M9 12h7M9 16h7"/></svg><span>Cybersecurity résumé</span></a>
+            <a href="./it-support-resume.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l3 3v18H6zM15 2v5h5M9 12h7M9 16h7"/></svg><span>IT support résumé</span></a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
           <button class="nav-link nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="expertise-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><span>Additional Expertise</span><span class="nav-chevron" aria-hidden="true">⌄</span></button>
           <div class="nav-dropdown-menu" id="expertise-menu" hidden>
             <a href="./contact.html#geoscientist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v5H4zM14 15h6v5h-6z"/></svg><span>Remote Sensing &amp; GIS</span></a>
-            <a href="./contact.html#it-support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM8 21h8M12 17v4"/></svg><span>IT Support</span></a>
+            <a href="./it-support.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM8 21h8M12 17v4"/></svg><span>IT Support</span></a>
             <a href="./contact.html#electrician"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-8 11h6l-1 9 9-12h-6z"/></svg><span>Electrician</span></a>
           </div>
         </div>
-        <a class="button button-quiet nav-resume" href="./resume.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l3 3v18H6zM15 2v5h5M9 12h7M9 16h7"/></svg><span>Résumé</span></a>
       </nav>
       <div class="nav-controls">
         <button class="sound-toggle" type="button" data-sound-toggle aria-label="Enable background sound" title="Enable background sound" aria-pressed="false"></button>
@@ -38,18 +44,56 @@
     <main class="page-shell inner-page">
       <div class="section-kicker"><span>02</span> / SELECTED WORK</div>
       <section class="page-heading">
-        <p class="eyebrow"><span class="status-dot"></span> SELECTED SECURITY WORK</p>
-        <h1>Practical security<br><span class="accent">projects.</span></h1>
-        <p class="hero-lede">A selection of cybersecurity projects and technical documentation demonstrating applied work in detection, application security, and incident response.</p>
+        <p class="eyebrow"><span class="status-dot"></span> CYBERSECURITY &amp; IT SUPPORT</p>
+        <h1>Projects and<br><span class="accent">technical work.</span></h1>
+        <p class="hero-lede">Explore my Cybersecurity projects and IT Support work</p>
       </section>
 
-      <section class="projects-list" aria-label="Cybersecurity projects">
-        <p class="loading-message" data-projects-status>Loading projects…</p>
-        <div class="project-grid" data-projects></div>
+      <nav class="project-type-nav" aria-label="Project sections">
+        <a href="#cybersecurity-projects">Cybersecurity projects</a>
+        <a href="#it-support-projects">IT support projects</a>
+      </nav>
+
+      <section class="project-collection" id="cybersecurity-projects" aria-labelledby="cybersecurity-projects-title">
+        <div class="project-collection-heading">
+          <p class="eyebrow">01 / SECURITY ENGINEERING</p>
+          <h2 id="cybersecurity-projects-title">Cybersecurity projects</h2>
+        </div>
+        <div class="projects-list" aria-label="Cybersecurity projects">
+          <p class="loading-message" data-projects-status>Loading projects…</p>
+          <div class="project-grid" data-projects></div>
+        </div>
+      </section>
+
+      <section class="project-collection" id="it-support-projects" aria-labelledby="it-support-projects-title">
+        <div class="project-collection-heading">
+          <p class="eyebrow">02 / SYSTEMS &amp; TECHNICAL OPERATIONS</p>
+          <h2 id="it-support-projects-title">IT support projects &amp; work</h2>
+        </div>
+        <div class="project-grid it-support-project-grid">
+          <article class="project-card">
+            <div class="project-topline"><span>01</span><span>AVIATION · INFRASTRUCTURE</span></div>
+            <h2>TRACON Fibre-Optic Installation Support</h2>
+            <p>Assisted with running fibre-optic cable from the TRACON facility to a new terminal building as part of infrastructure support.</p>
+            <div class="skill-tags"><span>Fibre-optic cabling</span><span>Infrastructure</span><span>Technical operations</span></div>
+          </article>
+          <article class="project-card">
+            <div class="project-topline"><span>02</span><span>SATCOM · FIELD SUPPORT</span></div>
+            <h2>Remote Station &amp; AFTN Support</h2>
+            <p>Monitored remote satellite communication stations, helped identify service anomalies, and assisted with IDU configuration and AFTN terminal troubleshooting.</p>
+            <div class="skill-tags"><span>Satellite communications</span><span>AFTN</span><span>IDU</span></div>
+          </article>
+          <article class="project-card">
+            <div class="project-topline"><span>03</span><span>ENDPOINTS · SERVICE OPERATIONS</span></div>
+            <h2>Enterprise Endpoint &amp; Access Support</h2>
+            <p>Supported Windows and macOS technical-resolution workflows, tracked assets, reviewed logs, documented anomalies, and escalated issues for investigation.</p>
+            <div class="skill-tags"><span>Windows</span><span>macOS</span><span>Asset tracking</span><span>Incident records</span></div>
+          </article>
+        </div>
       </section>
 
       <section class="callout">
-        <div><p class="eyebrow">OPPORTUNITIES &amp; COLLABORATION</p><h2>Discuss your<br>security objectives.</h2></div>
+        <div><p class="eyebrow">OPPORTUNITIES &amp; COLLABORATION</p><h2>Discuss your technical<br>or security objectives.</h2></div>
         <a class="button button-primary" href="./contact.html">Contact me <span aria-hidden="true">↗</span></a>
       </section>
     </main>
