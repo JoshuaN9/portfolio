@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: joshua-nweke-portfolio
+    runtime: python
+    plan: free
+    branch: flask-render-upgrade
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /healthz
+    autoDeploy: true
