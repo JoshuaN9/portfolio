@@ -23,7 +23,7 @@ manually using:
 
 - Branch: `flask-render-upgrade`
 - Build command: `pip install -r requirements.txt`
-- Start command: `gunicorn app:app`
+- Start command: `gunicorn app:app --bind 0.0.0.0:$PORT`
 - Health check path: `/healthz`
 
 Free Render web services sleep after 15 minutes without inbound traffic and may take about a minute
