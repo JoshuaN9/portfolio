@@ -3,13 +3,23 @@ const navigation = document.querySelector(".primary-nav");
 const navControls = document.querySelector(".nav-controls");
 const navDropdowns = document.querySelectorAll(".nav-dropdown");
 const printButton = document.querySelector("[data-print]");
-const soundToggles = document.querySelectorAll("[data-sound-toggle]");
 const typewriterText = document.querySelector("[data-typewriter]");
-const clock = document.querySelector("[data-clock]");
-let soundEnabled = localStorage.getItem("portfolio-sound") === "enabled";
-let soundContext;
-let ambientVolume;
-let ambientStarted = false;
+let clock = document.querySelector("[data-clock]");
+let clockContainer = clock ? clock.closest(".home-clock") : null;
+const backTopWidget = document.querySelector(".back-top-widget");
+
+if (!clock && navigation) {
+  clockContainer = document.createElement("p");
+  clockContainer.className = "home-clock";
+  const label = document.createElement("span");
+  label.setAttribute("aria-hidden", "true");
+  label.textContent = "LOCAL TIME";
+  clock = document.createElement("time");
+  clock.setAttribute("data-clock", "");
+  clock.setAttribute("aria-label", "Local time");
+  clock.textContent = "--:--:--";
+  clockContainer.append(label, clock);
+}
 
 if (clock) {
   const updateClock = () => {
@@ -22,6 +32,17 @@ if (clock) {
 
   updateClock();
   window.setInterval(updateClock, 1000);
+}
+
+if (backTopWidget) {
+  const updateBackTopVisibility = () => {
+    backTopWidget.classList.toggle("is-visible", window.scrollY > 80);
+  };
+
+  window.addEventListener("scroll", updateBackTopVisibility, { passive: true });
+  window.addEventListener("hashchange", updateBackTopVisibility);
+  window.addEventListener("pageshow", updateBackTopVisibility);
+  updateBackTopVisibility();
 }
 
 if (typewriterText) {
@@ -37,144 +58,6 @@ if (typewriterText) {
       typewriterText.classList.remove("is-typing");
     }
   }, 18);
-}
-
-function activateBackgroundSound() {
-  if (!soundEnabled || !soundContext || soundContext.state !== "running" || document.hidden) return;
-  ambientVolume.gain.setTargetAtTime(0.32, soundContext.currentTime, 4);
-}
-
-function pauseBackgroundSound() {
-  if (!soundContext || soundContext.state === "closed") return;
-  if (ambientVolume && soundContext.state === "running") {
-    ambientVolume.gain.setTargetAtTime(0, soundContext.currentTime, 0.2);
-  }
-  soundContext.suspend().catch((error) => {
-    if (error.name !== "InvalidStateError") console.error("Could not pause the background sound.", error);
-  });
-}
-
-function createPinkNoiseBuffer(context) {
-  const buffer = context.createBuffer(1, context.sampleRate * 4, context.sampleRate);
-  const samples = buffer.getChannelData(0);
-  let b0 = 0;
-  let b1 = 0;
-  let b2 = 0;
-  let b3 = 0;
-  let b4 = 0;
-  let b5 = 0;
-  let b6 = 0;
-
-  for (let index = 0; index < samples.length; index += 1) {
-    const white = Math.random() * 2 - 1;
-    b0 = 0.99886 * b0 + white * 0.0555179;
-    b1 = 0.99332 * b1 + white * 0.0750759;
-    b2 = 0.969 * b2 + white * 0.153852;
-    b3 = 0.8665 * b3 + white * 0.3104856;
-    b4 = 0.55 * b4 + white * 0.5329522;
-    b5 = -0.7616 * b5 - white * 0.016898;
-    samples[index] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11;
-    b6 = white * 0.115926;
-  }
-
-  return buffer;
-}
-
-function startBackgroundSound() {
-  const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContextConstructor) return;
-  soundContext = soundContext || new AudioContextConstructor();
-
-  if (!ambientStarted) {
-    ambientVolume = soundContext.createGain();
-    ambientVolume.gain.value = 0;
-    const highPass = soundContext.createBiquadFilter();
-    highPass.type = "highpass";
-    highPass.frequency.value = 110;
-    highPass.Q.value = 0.5;
-    const lowPass = soundContext.createBiquadFilter();
-    lowPass.type = "lowpass";
-    lowPass.frequency.value = 720;
-    lowPass.Q.value = 0.45;
-    const noiseVolume = soundContext.createGain();
-    noiseVolume.gain.value = 0.3;
-    const noise = soundContext.createBufferSource();
-    noise.buffer = createPinkNoiseBuffer(soundContext);
-    noise.loop = true;
-    noise.connect(highPass);
-    highPass.connect(lowPass);
-    lowPass.connect(noiseVolume);
-    noiseVolume.connect(ambientVolume);
-    noise.start();
-
-    const swell = soundContext.createOscillator();
-    const swellDepth = soundContext.createGain();
-    swell.type = "sine";
-    swell.frequency.value = 0.07;
-    swellDepth.gain.value = 0.1;
-    swell.connect(swellDepth);
-    swellDepth.connect(noiseVolume.gain);
-    swell.start();
-    ambientStarted = true;
-  }
-
-  if (soundContext.state === "suspended") {
-    soundContext.resume().then(activateBackgroundSound).catch((error) => {
-      if (error.name !== "NotAllowedError") console.error("Could not start the background sound.", error);
-    });
-  } else {
-    activateBackgroundSound();
-  }
-}
-
-function updateSoundControls() {
-  soundToggles.forEach((soundToggle) => {
-    soundToggle.textContent = soundEnabled ? "Ambient off" : "Ambient on";
-    soundToggle.setAttribute("aria-pressed", String(soundEnabled));
-    soundToggle.setAttribute("aria-label", soundEnabled ? "Turn ambient sound off" : "Turn ambient sound on");
-    soundToggle.title = soundEnabled ? "Turn ambient sound off" : "Turn ambient sound on";
-  });
-}
-
-if (soundToggles.length) {
-  const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContextConstructor) soundEnabled = false;
-  updateSoundControls();
-
-  soundToggles.forEach((soundToggle) => {
-    if (AudioContextConstructor) {
-      soundToggle.addEventListener("click", () => {
-        soundEnabled = !soundEnabled;
-        localStorage.setItem("portfolio-sound", soundEnabled ? "enabled" : "disabled");
-        updateSoundControls();
-        if (soundEnabled) {
-          startBackgroundSound();
-        } else if (ambientVolume && soundContext) {
-          ambientVolume.gain.setTargetAtTime(0, soundContext.currentTime, 0.2);
-        }
-      });
-    } else {
-      soundToggle.disabled = true;
-      soundToggle.textContent = "Ambient unavailable";
-      soundToggle.title = "Ambient sound is not supported in this browser";
-      soundToggle.setAttribute("aria-label", soundToggle.title);
-    }
-  });
-
-  if (AudioContextConstructor && soundEnabled) {
-    startBackgroundSound();
-    window.addEventListener("pointerdown", startBackgroundSound, { once: true });
-    window.addEventListener("keydown", startBackgroundSound, { once: true });
-  }
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) pauseBackgroundSound();
-    else if (soundEnabled) startBackgroundSound();
-  });
-  window.addEventListener("pagehide", pauseBackgroundSound);
-  window.addEventListener("pageshow", () => {
-    if (soundEnabled && !document.hidden) startBackgroundSound();
-  });
 }
 
 const storedTheme = localStorage.getItem("portfolio-theme");
@@ -195,7 +78,7 @@ function updateThemeControls() {
   themeToggle.title = isLight ? "Switch to dark mode" : "Switch to light mode";
   document.querySelector('meta[name="theme-color"]')?.setAttribute(
     "content",
-    isLight ? "#f3f4f5" : "#101113"
+    isLight ? "#f2f0e9" : "#11110f"
   );
 }
 
@@ -208,7 +91,7 @@ themeToggle.addEventListener("click", () => {
 
 if (navigation) {
   const controls = navControls || navigation;
-  soundToggles.forEach((soundToggle) => controls.appendChild(soundToggle));
+  if (clockContainer) controls.appendChild(clockContainer);
   controls.appendChild(themeToggle);
 } else {
   const resumeActions = document.querySelector(".resume-actions");
@@ -221,7 +104,6 @@ if (navigation) {
     }
     rightActions.appendChild(themeToggle);
     if (printButton) rightActions.appendChild(printButton);
-    soundToggles.forEach((soundToggle) => rightActions.appendChild(soundToggle));
   }
 }
 
