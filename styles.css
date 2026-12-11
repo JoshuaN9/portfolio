@@ -269,6 +269,18 @@ h1, h2, p { margin-top: 0; }
 .support-role-heading h3 { margin: 0 0 6px; font: 600 17px/1.35 var(--display); letter-spacing: -.02em; }
 .support-role-org { margin: 0; color: var(--muted); font-size: 12px; }
 .support-role > ul { padding-top: 1px; }
+.support-featured-photo { margin: 18px 0 0; }
+.support-featured-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 42%; }
+.support-featured-photo figcaption, .support-gallery figcaption { padding-top: 8px; color: var(--soft); font-size: 10px; line-height: 1.5; }
+.support-gallery-heading { margin-top: 34px; }
+.support-gallery-heading .eyebrow { margin-bottom: 6px; }
+.support-gallery-heading h3 { margin: 0; font: 600 clamp(20px, 2.4vw, 26px)/1.25 var(--display); letter-spacing: -.03em; }
+.support-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 18px; margin-top: 18px; }
+.support-gallery figure { min-width: 0; margin: 0; }
+.support-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center; }
+.support-gallery figure:nth-child(2) img { object-position: center 42%; }
+.support-gallery figure:nth-child(3) img { object-position: 65% center; }
+.support-gallery figure:nth-child(4) img, .support-gallery figure:nth-child(5) img { object-position: center 42%; }
 .support-credentials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; }
 
 .about-hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr); gap: 64px; align-items: end; min-height: 520px; padding: 58px 0 82px; }
@@ -400,6 +412,7 @@ h1, h2, p { margin-top: 0; }
   .about-layout { grid-template-columns: 1fr; gap: 32px; padding-bottom: 52px; }
   .support-section { padding-block: 34px 40px; }
   .support-role { grid-template-columns: 1fr; gap: 12px; padding-block: 20px; }
+  .support-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .support-credentials { grid-template-columns: 1fr; gap: 28px; }
   .support-download { margin-block: 32px 48px; }
   .about-hero { grid-template-columns: 1fr; gap: 34px; min-height: 0; padding: 38px 0 48px; }
