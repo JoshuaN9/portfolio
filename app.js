@@ -3,6 +3,7 @@ const navigation = document.querySelector(".primary-nav");
 const navControls = document.querySelector(".nav-controls");
 const navDropdowns = document.querySelectorAll(".nav-dropdown");
 const printButton = document.querySelector("[data-print]");
+const contactForm = document.querySelector("[data-contact-form]");
 const typewriterText = document.querySelector("[data-typewriter]");
 let clock = document.querySelector("[data-clock]");
 let clockContainer = clock ? clock.closest(".home-clock") : null;
@@ -111,6 +112,19 @@ updateThemeControls();
 
 if (printButton) {
   printButton.addEventListener("click", () => window.print());
+}
+
+if (contactForm) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const formData = new FormData(contactForm);
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+    const subject = `Portfolio message from ${name}`;
+    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+    window.location.href = `mailto:joshua@joshua-n.site?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
 }
 
 if (menuButton && navigation) {
