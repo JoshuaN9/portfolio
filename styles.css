@@ -85,6 +85,7 @@ h1, h2, p { margin-top: 0; }
 .button-contact { border: 1px solid #fff; background: #11110f; color: #fff; }
 .button-contact:hover { background: #242420; }
 .button-email { border: 0.2px solid #006a32; }
+:root[data-theme="light"] .button-resume { border: 0.2px solid #006a32; }
 .footer-socials { display: flex; align-items: center; gap: 8px; }
 .footer-socials a { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--muted); transition: color .2s ease, border-color .2s ease, transform .2s ease; }
 .footer-socials a:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--text); }
