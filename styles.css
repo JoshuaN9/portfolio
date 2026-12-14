@@ -398,7 +398,7 @@ h1, h2, p { margin-top: 0; }
   .home-intro { grid-template-columns: 1fr; grid-template-areas: "eyebrow" "portrait" "title" "lede" "motto" "clock" "buttons"; row-gap: 0; padding-block: 0 40px; }
   .home-intro .eyebrow { margin-bottom: 18px; }
   .home-portrait { width: min(250px, 72vw); margin-bottom: 30px; justify-self: center; }
-  .home-portrait::before, .about-portrait::before { animation: portrait-frame-rotate 4s linear infinite !important; }
+  .home-portrait::before, .about-portrait::before { animation: portrait-frame-rotate 10s linear infinite !important; }
   .home-intro h1 { width: 100%; }
   .home-approach { grid-template-columns: 1fr; gap: 12px; padding-block: 26px 40px; }
   .approach-flow { gap: 0; margin-top: 22px; }
