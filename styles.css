@@ -160,10 +160,10 @@ h1, h2, p { margin-top: 0; }
 .home-intro > .button-row .button { min-height: 46px; gap: 10px; border-radius: 999px; padding-inline: 20px; font-size: 12px; font-weight: 500; }
 .button-work { border: 0; }
 :root[data-theme="light"] .button-work { border: 1px solid #858585; }
-.home-portrait { grid-area: portrait; position: relative; width: 100%; max-width: 430px; aspect-ratio: 4 / 5; justify-self: start; align-self: center; overflow: hidden; border: 0; border-radius: 0; padding: 0; background: var(--surface); transition: filter .35s ease; }
-.home-portrait::before { display: none; }
-.home-portrait:hover { transform: none; border-color: var(--accent); }
-.home-portrait img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; border: 0; border-radius: 0; object-fit: cover; object-position: 50% 28%; filter: saturate(.82) contrast(1.03); transition: transform .45s ease, filter .45s ease; }
+.home-portrait { grid-area: portrait; position: relative; isolation: isolate; width: 100%; max-width: 430px; aspect-ratio: 4 / 5; justify-self: start; align-self: center; overflow: hidden; border-radius: 22px; padding: 3px; background: var(--surface); }
+.home-portrait::before, .about-portrait::before { content: ""; position: absolute; z-index: -1; inset: -50%; background: conic-gradient(from 0deg, transparent 0 68%, var(--accent) 82%, transparent 96%); animation: portrait-frame-rotate 4s linear infinite; }
+.home-portrait:hover { transform: none; }
+.home-portrait img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; border-radius: 19px; object-fit: cover; object-position: 50% 28%; filter: saturate(.82) contrast(1.03); transition: transform .45s ease, filter .45s ease; }
 .home-portrait:hover img { transform: scale(1.025); filter: saturate(1) contrast(1.03); }
 .home-focus { display: flex; align-items: baseline; gap: 28px; padding-block: 26px; border-top: 0; color: var(--muted); }
 .home-focus { grid-column: 1 / -1; }
@@ -302,8 +302,8 @@ h1, h2, p { margin-top: 0; }
 .about-hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr); gap: 64px; align-items: end; min-height: 520px; padding: 58px 0 82px; }
 .about-hero-copy .eyebrow { margin-bottom: 24px; }
 .about-hero h1 { margin: 0; font: 600 clamp(64px, 8vw, 112px)/.92 var(--display); letter-spacing: -.075em; }
-.about-portrait { width: 100%; max-width: 390px; aspect-ratio: 4 / 5; margin: 0; overflow: hidden; justify-self: end; background: var(--surface); }
-.about-portrait img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 28%; filter: saturate(.82) contrast(1.03); }
+.about-portrait { position: relative; isolation: isolate; width: 100%; max-width: 390px; aspect-ratio: 4 / 5; margin: 0; overflow: hidden; border-radius: 22px; padding: 3px; justify-self: end; background: var(--surface); }
+.about-portrait img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; border-radius: 19px; object-fit: cover; object-position: 50% 28%; filter: saturate(.82) contrast(1.03); }
 .about-bio { display: grid; grid-template-columns: minmax(170px, .35fr) minmax(0, 1fr); gap: 64px; padding: 70px 0 82px; }
 .about-bio > .eyebrow { margin: 7px 0 0; }
 .about-bio h2 { max-width: 780px; margin: 0 0 28px; font: 600 clamp(32px, 4vw, 48px)/1.12 var(--display); letter-spacing: -.055em; }
@@ -398,7 +398,7 @@ h1, h2, p { margin-top: 0; }
   .home-intro { grid-template-columns: 1fr; grid-template-areas: "eyebrow" "portrait" "title" "lede" "motto" "clock" "buttons"; row-gap: 0; padding-block: 0 40px; }
   .home-intro .eyebrow { margin-bottom: 18px; }
   .home-portrait { width: min(250px, 72vw); margin-bottom: 30px; justify-self: center; }
-  .home-portrait::before { animation: portrait-frame-rotate 8s linear infinite !important; }
+  .home-portrait::before, .about-portrait::before { animation: portrait-frame-rotate 4s linear infinite !important; }
   .home-intro h1 { width: 100%; }
   .home-approach { grid-template-columns: 1fr; gap: 12px; padding-block: 26px 40px; }
   .approach-flow { gap: 0; margin-top: 22px; }
@@ -486,7 +486,6 @@ h1, h2, p { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .home-portrait::before { animation-duration: 8s !important; animation-iteration-count: infinite !important; }
 }
 @media print {
   @page { size: A4; margin: 16mm; }
